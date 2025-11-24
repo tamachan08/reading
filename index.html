@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadEase - 文書を美しく読みやすく</title>
+    <meta name="description" content="あなたの文書を読みやすい美しいフォントとデザインに変換します">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;700&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-content">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <rect width="60" height="60" rx="16" fill="url(#gradient1)"/>
+                        <path d="M20 30L27 23L34 30M27 23V42" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M42 36V42C42 43.1046 41.1046 44 40 44H20C18.8954 44 18 43.1046 18 42V36" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0" y1="0" x2="60" y2="60">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>ReadEase</h1>
+                </div>
+                <p class="tagline">文書を美しく、読みやすく</p>
+                
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                            <circle cx="40" cy="40" r="38" stroke="url(#gradient2)" stroke-width="4"/>
+                            <path d="M40 25V55M25 40H55" stroke="url(#gradient2)" stroke-width="4" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="0" y1="0" x2="80" y2="80">
+                                    <stop offset="0%" stop-color="#667eea"/>
+                                    <stop offset="100%" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h2>ファイルをドラッグ＆ドロップ</h2>
+                    <p>または</p>
+                    <button class="btn-primary" id="selectFileBtn">ファイルを選択</button>
+                    <p class="file-info">対応形式: .txt, .md, .pdf</p>
+                    <input type="file" id="fileInput" accept=".txt,.md,.pdf" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reader Section -->
+        <section class="reader-section hidden" id="readerSection">
+            <!-- Top Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button class="btn-icon" id="backBtn" title="戻る">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <span class="file-name" id="fileName">文書名.txt</span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-icon" id="settingsBtn" title="設定">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 3V5M12 19V21M21 12H19M5 12H3M18.364 5.636L17.071 6.929M6.929 17.071L5.636 18.364M18.364 18.364L17.071 17.071M6.929 6.929L5.636 5.636" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button class="btn-icon" id="downloadBtn" title="ダウンロード">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="settings-panel hidden" id="settingsPanel">
+                <div class="settings-content">
+                    <h3>表示設定</h3>
+                    
+                    <div class="setting-group">
+                        <label>テーマ</label>
+                        <div class="theme-selector">
+                            <button class="theme-btn active" data-theme="light">
+                                <span class="theme-preview theme-light"></span>
+                                <span>ライト</span>
+                            </button>
+                            <button class="theme-btn" data-theme="dark">
+                                <span class="theme-preview theme-dark"></span>
+                                <span>ダーク</span>
+                            </button>
+                            <button class="theme-btn" data-theme="sepia">
+                                <span class="theme-preview theme-sepia"></span>
+                                <span>セピア</span>
+                            </button>
+                            <button class="theme-btn" data-theme="ocean">
+                                <span class="theme-preview theme-ocean"></span>
+                                <span>オーシャン</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>フォント</label>
+                        <select id="fontSelect">
+                            <option value="noto-sans">Noto Sans JP (ゴシック)</option>
+                            <option value="noto-serif" selected>Noto Serif JP (明朝)</option>
+                            <option value="rounded">M PLUS Rounded (丸ゴシック)</option>
+                            <option value="zen">Zen Kaku Gothic (角ゴシック)</option>
+                            <option value="shippori">Shippori Mincho (明朝体)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>文字サイズ: <span id="fontSizeValue">18px</span></label>
+                        <input type="range" id="fontSizeSlider" min="14" max="32" value="18" step="1">
+                    </div>
+
+                    <div class="setting-group">
+                        <label>行間: <span id="lineHeightValue">1.8</span></label>
+                        <input type="range" id="lineHeightSlider" min="1.2" max="2.5" value="1.8" step="0.1">
+                    </div>
+
+                    <div class="setting-group">
+                        <label>文字間隔: <span id="letterSpacingValue">0.05em</span></label>
+                        <input type="range" id="letterSpacingSlider" min="0" max="0.2" value="0.05" step="0.01">
+                    </div>
+
+                    <div class="setting-group">
+                        <label>段落間隔: <span id="paragraphSpacingValue">1.5em</span></label>
+                        <input type="range" id="paragraphSpacingSlider" min="0.5" max="3" value="1.5" step="0.1">
+                    </div>
+
+                    <div class="setting-group">
+                        <label>最大幅</label>
+                        <select id="widthSelect">
+                            <option value="600">狭い (600px)</option>
+                            <option value="800" selected>標準 (800px)</option>
+                            <option value="1000">広い (1000px)</option>
+                            <option value="100%">最大</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Area -->
+            <div class="reading-area" id="readingArea">
+                <div class="text-content" id="textContent">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
